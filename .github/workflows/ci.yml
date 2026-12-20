@@ -1,0 +1,24 @@
+name: Aquifer-EWS CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install Python dependencies
+        run: |
+          pip install numpy scipy pandas pyarrow matplotlib statsmodels scikit-learn geopandas shapely pytest openpyxl requests
+      - name: Run Layer 1 & Verification Tests
+        run: |
+          python python/01_build_aquifer_grid.py
+          python python/02_pinn_downscale_compaction.py
+          python -m pytest -v python/test_aquifer_conservation.py -k "mascon or h1"

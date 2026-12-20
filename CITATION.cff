@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Aquifer-EWS: Physics-Informed Downscaling and Causal Policy Attribution Provide Early Warning of Irreversible Global Aquifer Compaction"
+message: "If you use this software or analytical pipeline, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Sarkodie"
+    given-names: "Samuel Asumadu"
+    email: "asumadusarkodiesamuel@yahoo.com"
+    orcid: "https://orcid.org/0000-0001-5035-5983"
+    affiliation: "Independent Researcher"
+license: MIT
+keywords:
+  - groundwater depletion
+  - aquifer compaction
+  - physics-informed neural networks
+  - GRACE downscaling
+  - causal inference
+  - critical slowing down
+  - early warning signals

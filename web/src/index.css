@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  .font-serif {
+    font-family: Georgia, Cambria, "Times New Roman", serif;
+  }
+}
+
+@media print {
+  header, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

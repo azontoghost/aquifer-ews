@@ -1,0 +1,21 @@
+{
+  "title": "Aquifer-EWS: Physics-Informed Downscaling and Causal Policy Attribution Provide Early Warning of Irreversible Global Aquifer Compaction",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Sarkodie, Samuel Asumadu",
+      "affiliation": "Independent Researcher",
+      "orcid": "0000-0001-5035-5983"
+    }
+  ],
+  "keywords": [
+    "Aquifer compaction",
+    "Physics-informed downscaling",
+    "GRACE",
+    "InSAR",
+    "Staggered difference-in-differences",
+    "Critical slowing down",
+    "Bayesian hazard model"
+  ]
+}
