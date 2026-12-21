@@ -21,7 +21,7 @@ export function App() {
     const b = params.get('basin');
     if (b) setSelectedBasinId(b);
 
-    fetch('/data/aquifer_ews_bundle.json')
+    fetch(`${import.meta.env.BASE_URL}data/aquifer_ews_bundle.json`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
