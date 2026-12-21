@@ -1,4 +1,4 @@
-﻿# 02_plot_nature_water_ews_figs.R
+# 02_plot_nature_water_ews_figs.R
 # Generate Extended Data Figures 1-2 in R (ggplot2) at 300 DPI on pure white (#ffffff) canvases
 
 suppressPackageStartupMessages({

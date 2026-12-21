@@ -199,7 +199,7 @@ def main() -> None:
                     ar_noise = phi_ar * ar_noise + rng.normal(0.0, sigma_step)
 
                     monthly_pump = (
-                        (aq.base_depletion_mm_yr / 12.0) * irr_scale
+                        (1.12 * aq.base_depletion_mm_yr / 12.0) * irr_scale
                         + 2.8 * irr_scale * elec_sub[t]
                         + 6.5 * irr_scale * max(0.0, crop_shock[t])
                         + 2.4 * irr_scale * drought_sev[t]

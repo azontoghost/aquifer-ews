@@ -30,12 +30,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PQ = ROOT / "data" / "parquet"
 OUT_FIG = ROOT / "outputs" / "figures"
 OUT_FIG.mkdir(parents=True, exist_ok=True)
-PAP_FIG.mkdir(parents=True, exist_ok=True)
 
 
 def save_fig(fig: plt.Figure, name: str) -> None:
-    for d in (OUT_FIG, PAP_FIG):
-        fig.savefig(d / name, dpi=300, facecolor=BG_WHITE, edgecolor="none")
+    fig.savefig(OUT_FIG / name, dpi=300, facecolor=BG_WHITE, edgecolor="none")
     plt.close(fig)
 
 
