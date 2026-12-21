@@ -70,7 +70,7 @@ export function AtlasView({
   };
 
   const handleCopyBibtex = () => {
-    const bib = `@software{sarkodie2026aquiferews,\n  author = {Sarkodie, Samuel Asumadu},\n  title = {Aquifer-EWS: Physics-Informed Downscaling, Causal Policy Attribution, and Bayesian Early Warning of Irreversible Aquifer Compaction},\n  year = {2026},\n  url = {https://github.com/azontoghost/aquifer-ews}\n}`;
+    const bib = `@software{sarkodie2026aquiferews,\n  author = {Sarkodie, Samuel Asumadu},\n  title = {Aquifer-EWS: Physics-Informed Downscaling, Causal Policy Attribution, and Bayesian Early Warning of Irreversible Aquifer Compaction},\n  year = {2026},\n  doi = {10.5281/zenodo.25467410},\n  url = {https://doi.org/10.5281/zenodo.25467410}\n}`;
     navigator.clipboard.writeText(bib);
     setCopiedBib(true);
     setTimeout(() => setCopiedBib(false), 1800);

@@ -1,6 +1,11 @@
 # Aquifer-EWS
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25467410.svg)](https://doi.org/10.5281/zenodo.25467410)
+
 **Physics-Informed Downscaling, Causal Policy Attribution, and Bayesian Early Warning of Irreversible Global Aquifer Compaction**
+
+* **Live Interactive Observatory:** https://azontoghost.github.io/aquifer-ews/
+* **Archived Software Release (`v1.0.0`):** https://doi.org/10.5281/zenodo.25467410 (Concept DOI: `10.5281/zenodo.25467409`)
 
 ## Overview
 `Aquifer-EWS` is a reproducible polyglot research pipeline and interactive web observatory integrating:
@@ -22,4 +27,16 @@ python reproduce_all.py
 Run verification tests directly:
 ```bash
 python -m pytest -v python/test_aquifer_conservation.py
+```
+
+## Citation
+```bibtex
+@software{sarkodie2026aquiferews,
+  author = {Sarkodie, Samuel Asumadu},
+  title = {Aquifer-EWS: Physics-Informed Downscaling, Causal Policy Attribution, and Bayesian Early Warning of Irreversible Aquifer Compaction},
+  year = {2026},
+  version = {v1.0.0},
+  doi = {10.5281/zenodo.25467410},
+  url = {https://doi.org/10.5281/zenodo.25467410}
+}
 ```
