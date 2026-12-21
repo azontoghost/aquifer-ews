@@ -77,7 +77,7 @@ replace rel_yr = -1 if subsidy_start_ym <= 0
 replace rel_yr = -4 if rel_yr < -4 & subsidy_start_ym > 0
 replace rel_yr = 5 if rel_yr > 5 & subsidy_start_ym > 0
 
-* Create event-time dummies (omit -1)
+* Create event-time dummies (omit -1) and basin-specific linear pre-trend controls
 local ev_vars
 forvalues k = -4/5 {
     if `k' != -1 {
@@ -87,7 +87,13 @@ forvalues k = -4/5 {
     }
 }
 
-aquifer_policy_did inel_compaction_flag `ev_vars' crop_price_shock drought_severe, ///
+local aq_trends
+forvalues a = 1/12 {
+    gen double aq_tr_`a' = (aq_num == `a') * (time_id / 120.0)
+    local aq_trends `aq_trends' aq_tr_`a'
+}
+
+aquifer_policy_did inel_compaction_flag `ev_vars' crop_price_shock drought_severe `aq_trends', ///
     unit(cell_num) time(time_id) region(global_fe) aquifer(aq_num) year(year) ///
     lat(lat) lon(lon) distcutoff(250) lagcutoff(6)
 

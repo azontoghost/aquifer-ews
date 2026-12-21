@@ -73,14 +73,19 @@ def main() -> None:
     t_yr = (np.arange(n_t) / 12.0)
 
     # Global commodity log-price shocks (4 water-intensive crop groups: rice, cotton, maize, soy)
-    # Includes 2007-08 food spike, 2011-12 spike, and 2021-22 global commodity boom
-    p_shock_base = (
-        0.04 * np.sin(2 * np.pi * t_yr / 5.5)
-        + 0.14 * np.exp(-0.5 * ((t_yr - 6.2) / 0.6) ** 2)
-        + 0.12 * np.exp(-0.5 * ((t_yr - 9.8) / 0.7) ** 2)
-        + 0.16 * np.exp(-0.5 * ((t_yr - 20.2) / 0.8) ** 2)
-        + rng.normal(0.0, 0.025, size=n_t)
-    )
+    wb_path = ROOT / "data" / "raw" / "open_empirical_wb_commodities.parquet"
+    if wb_path.exists():
+        df_wb = pd.read_parquet(wb_path).sort_values(["year", "month"])
+        p_shock_base = 0.35 * df_wb["wb_crop_shock_idx"].to_numpy(dtype=np.float64)
+        print(f"[01_build_aquifer_grid] Loaded live World Bank Pink Sheet commodity shocks ({len(df_wb)} months).")
+    else:
+        p_shock_base = (
+            0.04 * np.sin(2 * np.pi * t_yr / 5.5)
+            + 0.14 * np.exp(-0.5 * ((t_yr - 6.2) / 0.6) ** 2)
+            + 0.12 * np.exp(-0.5 * ((t_yr - 9.8) / 0.7) ** 2)
+            + 0.16 * np.exp(-0.5 * ((t_yr - 20.2) / 0.8) ** 2)
+            + rng.normal(0.0, 0.025, size=n_t)
+        )
 
     df_era5 = None
     era5_path = ROOT / "data" / "raw" / "open_empirical_era5_anchors.parquet"

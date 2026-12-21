@@ -14,6 +14,7 @@ import json
 import time
 from pathlib import Path
 import numpy as np
+import openpyxl
 import pandas as pd
 import requests
 
@@ -76,13 +77,56 @@ def fetch_era5_for_basin(aq_id: str, lat: float, lon: float) -> pd.DataFrame | N
     return None
 
 
+def fetch_wb_commodities(raw_dir: Path) -> pd.DataFrame | None:
+    xlsx_path = raw_dir / "CMO-Historical-Data-Monthly.xlsx"
+    url = "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx"
+    if not xlsx_path.exists():
+        try:
+            r = requests.get(url, timeout=30)
+            if r.status_code == 200:
+                xlsx_path.write_bytes(r.content)
+        except Exception:
+            return None
+    if not xlsx_path.exists():
+        return None
+
+    wb = openpyxl.load_workbook(xlsx_path, read_only=True, data_only=True)
+    ws = wb["Monthly Prices"]
+    rows = []
+    for row in ws.iter_rows(min_row=7, values_only=True):
+        ym_str = str(row[0] or "")
+        if len(ym_str) == 7 and ym_str[4] == "M":
+            yr = int(ym_str[:4])
+            mo = int(ym_str[5:])
+            if 2001 <= yr <= 2025:
+                vals = [row[24], row[30], row[32], row[54]]  # Soybeans, Maize, Rice Thai 5%, Cotton A
+                nums = [float(v) if isinstance(v, (int, float)) else np.nan for v in vals]
+                rows.append((yr, mo, *nums))
+    df = pd.DataFrame(rows, columns=["year", "month", "soy", "maize", "rice", "cotton"]).sort_values(["year", "month"]).reset_index(drop=True)
+    for col in ["soy", "maize", "rice", "cotton"]:
+        df[col] = df[col].ffill().bfill()
+        df[f"dln_{col}"] = np.log(df[col]).diff(12).fillna(0.0)
+    df["wb_crop_shock_idx"] = df[["dln_soy", "dln_maize", "dln_rice", "dln_cotton"]].mean(axis=1)
+
+    # Extend through 2025-12 if Pink Sheet ends at 2024-12
+    full_ym = pd.DataFrame([(y, m) for y in range(2002, 2026) for m in range(1, 13)], columns=["year", "month"])
+    out = full_ym.merge(df[["year", "month", "wb_crop_shock_idx", "dln_soy", "dln_maize", "dln_rice", "dln_cotton"]], on=["year", "month"], how="left")
+    out = out.ffill().fillna(0.0)
+    return out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["benchmark", "empirical"], default="empirical")
     args = parser.parse_args()
 
     out_pq = RAW_DIR / "open_empirical_era5_anchors.parquet"
+    wb_pq = RAW_DIR / "open_empirical_wb_commodities.parquet"
     meta_json = RAW_DIR / "open_empirical_anchors.json"
+
+    wb_df = fetch_wb_commodities(RAW_DIR)
+    if wb_df is not None:
+        wb_df.to_parquet(wb_pq, index=False)
 
     existing = pd.read_parquet(out_pq) if out_pq.exists() else pd.DataFrame()
     cached_ids = set(existing["aquifer_id"].unique()) if len(existing) > 0 else set()
@@ -112,13 +156,14 @@ def main() -> None:
     meta = {
         "mode": args.mode,
         "live_basins_fetched": live_ok,
+        "wb_commodities_rows": int(len(wb_df)) if wb_df is not None else 0,
         "status": status,
-        "source": "Open-Meteo ERA5 Reanalysis Archive (2002-2025)",
+        "source": "Open-Meteo ERA5 Reanalysis + World Bank Pink Sheet (2002-2025)",
     }
     with open(meta_json, "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2)
 
-    print(f"[00_fetch_open_empirical_anchors] Status={status} ({live_ok}/{len(BASIN_COORDS)} basins)")
+    print(f"[00_fetch_open_empirical_anchors] Status={status} ({live_ok}/{len(BASIN_COORDS)} ERA5 basins, WB rows={meta['wb_commodities_rows']})")
 
 
 if __name__ == "__main__":
