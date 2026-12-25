@@ -8,7 +8,7 @@ authors:
     email: "asumadusarkodiesamuel@yahoo.com"
     orcid: "https://orcid.org/0000-0001-5035-5983"
     affiliation: "El99Link Research and Technologies LTD, Kumasi, Ghana"
-license: MIT
+license: AGPL-3.0-or-later
 doi: 10.5281/zenodo.25467410
 repository-code: "https://github.com/azontoghost/aquifer-ews"
 url: "https://azontoghost.github.io/aquifer-ews/"
