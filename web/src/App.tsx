@@ -111,7 +111,7 @@ export function App() {
       <footer className="border-t border-[#e2e8f0] bg-[#f9f8f4] py-4 px-6 text-xs text-[#64748b]">
         <div className="max-w-[1440px] mx-auto flex flex-wrap justify-between gap-2">
           <span>
-            Aquifer-EWS · Samuel Asumadu Sarkodie (Independent Researcher · ORCID 0000-0001-5035-5983)
+            Aquifer-EWS · Samuel Asumadu Sarkodie (El99Link Research and Technologies LTD, Kumasi, Ghana · ORCID 0000-0001-5035-5983)
           </span>
           <span>12 Global Aquifers · 240 Cells (5 km EPSG:6933) · 2002–2025</span>
         </div>
